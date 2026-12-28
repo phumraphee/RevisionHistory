@@ -816,7 +816,12 @@ class Recorder
         try {
             $status = $this->services->get('Omeka\Status');
             if ($status->isApiRequest()) {
-                $key = isset($_GET['key_identity']) ? preg_replace('/[^A-Za-z0-9]/', '', (string) $_GET['key_identity']) : '';
+                /* Omeka 4.3 also takes the key as "Authorization: Basic", when the address has neither part of it */
+                $given = $_GET['key_identity'] ?? null;
+                if ($given === null && !isset($_GET['key_credential']) && version_compare(\Omeka\Module::VERSION, '4.3.0-alpha', '>=')) {
+                    $given = $_SERVER['PHP_AUTH_USER'] ?? null;
+                }
+                $key = is_scalar($given) ? preg_replace('/[^A-Za-z0-9]/', '', (string) $given) : '';
                 return ['api', mb_substr(($key !== '' ? 'key ' . $key . ' · ' : '') . ($_SERVER['REQUEST_METHOD'] ?? '') . ' ' . $path, 0, 255)];
             }
             if ($status->isAdminRequest()) {

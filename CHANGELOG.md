@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4 — 2026-12-25
+
+- A change made through the API with the key sent as "Authorization: Basic"
+  (new in Omeka S 4.3) is recorded with its key, as with the key in the
+  address.
+
 ## 1.2.3 — 2026-11-17
 
 - A reviewer may put back a save of their own, like a site admin or editor (`Module::OWN_RESTORERS`): Omeka lets a
